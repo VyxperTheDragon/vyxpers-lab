@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Gaming Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: #05060a;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* =========================
+   LOADING SCREEN
+========================= */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loader-text {
+  color: #00f7ff;
+  font-size: 20px;
+  text-shadow: 0 0 15px #00f7ff;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.4; }
+}
+
+/* LOGS */
+#logs {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #00ff99;
+  width: 280px;
+  height: 140px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.log-line {
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* LOADING BAR */
+.bar {
+  width: 220px;
+  height: 6px;
+  margin-top: 15px;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #00f7ff33;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00f7ff, #ff00ff);
+  animation: load 4s forwards;
+}
+
+@keyframes load {
+  to { width: 100%; }
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background-image: linear-gradient(#0ff2, transparent 1px),
+                    linear-gradient(90deg, #0ff2, transparent 1px);
+  background-size: 60px 60px;
+  animation: moveGrid 12s linear infinite;
+  transform: rotate(15deg);
+  opacity: 0.15;
+  z-index: -2;
+}
+
+@keyframes moveGrid {
+  from { transform: translateY(0) rotate(15deg); }
+  to { transform: translateY(-60px) rotate(15deg); }
+}
+
+/* GLOW */
+.glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #00f7ff;
+  filter: blur(120px);
+  opacity: 0.15;
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+  z-index: -1;
+}
+
+.glow:nth-child(1){ top: 10%; left: 10%; }
+.glow:nth-child(2){ bottom: 10%; right: 10%; background:#ff00ff; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-40px); }
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+
+h1 {
+  font-size: 52px;
+  color: #00f7ff;
+  text-shadow: 0 0 20px #00f7ff;
+}
+
+p {
+  color: #aaa;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 25px;
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  background: linear-gradient(90deg, #00f7ff, #ff00ff);
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 20px #00f7ff33;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #ff00ff88;
+}
+
+/* SECTIONS */
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #00f7ff33;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 700px;
+  margin: 20px auto;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px #00f7ff10;
+}
+
+/* DISCORD */
+iframe {
+  border-radius: 12px;
+  border: none;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #555;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="loader-text">BOOTING CYBER SYSTEM...</div>
+  <div id="logs"></div>
+  <div class="bar">
+    <div class="bar-fill"></div>
+  </div>
+</div>
+
+<div class="glow"></div>
+<div class="glow"></div>
+
+<div class="hero">
+  <h1>CYBER GAMING HUB</h1>
+  <p>A gaming-focused Discord server built for LFG, clips, chaos, and community across all games.</p>
+
+  <a class="btn" href="https://discord.gg/6r2tT6qMSp">JOIN SERVER</a>
+</div>
+
+<div class="section">
+
+  <div class="card">
+    <h2>⚡ WHAT THIS SERVER IS</h2>
+    <p>Gaming in general. Not one game. Just players looking for other players.</p>
+  </div>
+
+  <div class="card">
+    <h2>🎮 FEATURES</h2>
+    <p>
+      • LFG for all games<br>
+      • Main chat<br>
+      • Clips & highlights<br>
+      • Art / talents<br>
+      • Anti-bot protection
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>📡 LIVE SERVER STATUS</h2>
+    <iframe src="https://discord.com/widget?id=1318935687113736202&theme=dark"
+            width="350"
+            height="500"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+    </iframe>
+  </div>
+
+</div>
+
+<footer>
+  © Cyber Gaming Hub • System Online
+</footer>
+
+<script>
+/* BOOT LOG SYSTEM */
+const logs = [
+  "[SYSTEM] Initializing kernel...",
+  "[SECURITY] Scanning inbound connections...",
+  "[FIREWALL] Active",
+  "[ANTI-BOT] Checking suspicious agents...",
+  "[SCAN] 4,217 users indexed",
+  "[WARNING] 128 unknown bots detected",
+  "[ACTION] Removing malicious sessions...",
+  "[NETWORK] Stabilizing Discord gateway...",
+  "[STATUS] CLEAN ENVIRONMENT DETECTED",
+  "[SYSTEM] ACCESS GRANTED"
+];
+
+let i = 0;
+const logBox = document.getElementById("logs");
+
+function printLog() {
+  if (i >= logs.length) return;
+
+  const div = document.createElement("div");
+  div.className = "log-line";
+  div.textContent = logs[i];
+
+  logBox.appendChild(div);
+  logBox.scrollTop = logBox.scrollHeight;
+
+  i++;
+  setTimeout(printLog, 350);
+}
+
+window.addEventListener("load", () => {
+  printLog();
+
+  setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+  }, 4200);
+});
+</script>
+
+</body>
+</html>
